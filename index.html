@@ -1,0 +1,1865 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>双男车车网站免费_双男主车型推荐_双男车评测与社区</title>
+  <meta name="description" content="双男车车网站免费提供双男主车型盘点、改装案例、赛道实测与社区讨论。这里有具体车型推荐、对比评测、视频解析和玩家真实评论，适合车迷与双男主文化爱好者浏览。" />
+  <meta name="keywords" content="双男主车型,双男车评测,双男改装案例,双男赛道实测,双男车社区" />
+  <style>
+    :root {
+      --bg: #121316;
+      --bg-elevated: #1a1c20;
+      --bg-card: #1f2228;
+      --bg-hover: #262a32;
+      --border: #2e3238;
+      --border-strong: #3c4149;
+      --text: #e8eaed;
+      --text-secondary: #a8adb8;
+      --text-muted: #6f7682;
+      --accent: #e63946;
+      --accent-soft: #ff6b6b;
+      --accent-glow: rgba(230, 57, 70, 0.18);
+      --steel: #4a5568;
+      --gold: #d4a843;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.3);
+      --shadow-md: 0 4px 14px rgba(0,0,0,.4);
+      --shadow-lg: 0 8px 30px rgba(0,0,0,.55);
+      --sticky-h: 104px;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      --font-mono: "SF Mono", "Cascadia Code", "Consolas", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--sticky-h);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent-soft); }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+
+    /* ===== 吸顶公告条 + 页头 ===== */
+    .sticky-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .announce-bar {
+      background: linear-gradient(90deg, #1a1c20 0%, #23262d 100%);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px max(16px, calc((100vw - 1360px) / 2));
+      min-height: 34px;
+      overflow: hidden;
+    }
+    .announce-bar .tag {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 3px;
+      letter-spacing: .5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .announce-bar .marquee {
+      display: flex;
+      gap: 28px;
+      white-space: nowrap;
+      animation: marquee 26s linear infinite;
+    }
+    .announce-bar .marquee:hover { animation-play-state: paused; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .announce-bar .dot {
+      color: var(--accent);
+      margin-right: 4px;
+      font-size: 10px;
+      vertical-align: middle;
+    }
+    .announce-bar b { color: var(--text); font-weight: 600; }
+
+    .site-header {
+      background: rgba(18, 19, 22, .92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand svg { width: 34px; height: 34px; flex-shrink: 0; }
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -.3px;
+      white-space: nowrap;
+      background: linear-gradient(135deg, #fff 30%, var(--accent-soft));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .main-nav {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .main-nav::-webkit-scrollbar { display: none; }
+    .main-nav a {
+      padding: 6px 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: background .15s, color .15s;
+    }
+    .main-nav a:hover, .main-nav a:focus-visible {
+      background: var(--bg-hover);
+      color: var(--text);
+      outline: none;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box input {
+      width: 150px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 6px 12px 6px 32px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color .15s, width .2s;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      width: 200px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background .15s, transform .1s;
+    }
+    .btn-primary:hover { background: #f04d5a; }
+    .btn-primary:active { transform: scale(.97); }
+    .btn-primary:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+
+    /* ===== 首屏 ===== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(ellipse 60% 80% at 85% 20%, rgba(230,57,70,.14), transparent 60%),
+        radial-gradient(ellipse 50% 60% at 10% 90%, rgba(74,85,104,.2), transparent 60%),
+        var(--bg);
+    }
+    .hero-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 56px 24px 48px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: var(--accent-soft);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero-eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -1px;
+      margin: 0 0 18px;
+    }
+    .hero h1 .accent { color: var(--accent-soft); }
+    .hero-desc {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 0 26px;
+      line-height: 1.75;
+    }
+    .hero-desc b { color: var(--text); font-weight: 600; }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 7px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: border-color .15s, background .15s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); background: var(--accent-glow); color: var(--text); }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .hero-stat .num {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent-soft);
+      font-family: var(--font-mono);
+      letter-spacing: -1px;
+    }
+    .hero-stat .lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-visual svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      filter: drop-shadow(0 12px 40px rgba(230,57,70,.15));
+    }
+
+    /* ===== 布局容器 ===== */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .layout-3col {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr) 250px;
+      gap: 32px;
+      padding: 40px 0 56px;
+      align-items: start;
+    }
+
+    /* ===== 左频道栏 ===== */
+    .channel-nav {
+      position: sticky;
+      top: var(--sticky-h);
+    }
+    .channel-nav h3 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin: 0 0 12px;
+      padding-left: 10px;
+    }
+    .channel-nav ul { display: flex; flex-direction: column; gap: 2px; }
+    .channel-nav a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--text-secondary);
+      transition: background .15s, color .15s;
+      border-left: 2px solid transparent;
+    }
+    .channel-nav a:hover, .channel-nav a:focus-visible {
+      background: var(--bg-hover);
+      color: var(--text);
+      outline: none;
+    }
+    .channel-nav a.active {
+      background: var(--accent-glow);
+      color: var(--accent-soft);
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+    .channel-nav .ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: .75;
+    }
+    .channel-nav a.active .ico { opacity: 1; }
+    .channel-nav .count {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* ===== 主内容区 ===== */
+    .main-col { min-width: 0; }
+
+    .section {
+      margin-bottom: 42px;
+    }
+    .section:last-child { margin-bottom: 0; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -.3px;
+      position: relative;
+      padding-left: 14px;
+    }
+    .section-head h2::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .section-head .sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .section-head .more {
+      margin-left: auto;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      transition: color .15s;
+    }
+    .section-head .more:hover { color: var(--accent-soft); }
+
+    /* 概览 */
+    .overview-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.85;
+    }
+    .overview-box p { margin: 0 0 12px; }
+    .overview-box p:last-child { margin-bottom: 0; }
+    .overview-box b { color: var(--text); font-weight: 600; }
+
+    /* 卡片网格 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .content-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color .15s, transform .15s, box-shadow .15s;
+      display: flex;
+      flex-direction: column;
+    }
+    .content-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .content-card .cover {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-elevated);
+    }
+    .content-card .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .3s;
+    }
+    .content-card:hover .cover img { transform: scale(1.04); }
+    .content-card .cover .badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(0,0,0,.7);
+      backdrop-filter: blur(4px);
+      color: var(--accent-soft);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 3px;
+      border: 1px solid rgba(230,57,70,.35);
+    }
+    .content-card .body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+    .content-card .title {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .content-card .desc {
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .tag-chip {
+      background: var(--bg-hover);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .tag-chip.hot { color: var(--accent-soft); border-color: rgba(230,57,70,.3); }
+    .meta-row .heat {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      color: var(--accent-soft);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* 最新更新列表 */
+    .update-list {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+    .update-item {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      transition: background .15s;
+    }
+    .update-item:last-child { border-bottom: none; }
+    .update-item:hover { background: var(--bg-hover); }
+    .update-item .time {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      width: 62px;
+    }
+    .update-item .name {
+      font-weight: 600;
+      color: var(--text);
+      flex-shrink: 0;
+      max-width: 46%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .update-item .brief {
+      color: var(--text-muted);
+      font-size: 12.5px;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .update-item .live {
+      color: var(--accent-soft);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .45; }
+    }
+
+    /* 分类入口 */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .cat-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 12px;
+      text-align: center;
+      transition: border-color .15s, background .15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .cat-tile:hover, .cat-tile:focus-visible {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+      outline: none;
+    }
+    .cat-tile .cat-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .cat-tile .cat-count {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+    .cat-tile .cat-ico { font-size: 18px; line-height: 1; }
+
+    /* 深度解析 */
+    .deep-dive {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 26px;
+    }
+    .deep-dive h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 22px 0 10px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .deep-dive h3:first-child { margin-top: 0; }
+    .deep-dive h3 .num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--accent-glow);
+      color: var(--accent-soft);
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .deep-dive p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin: 0 0 12px;
+    }
+    .deep-dive ul {
+      margin: 8px 0 14px;
+      padding-left: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .deep-dive ul li {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.6;
+    }
+    .deep-dive ul li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent-soft);
+      font-weight: 700;
+    }
+    .deep-dive b { color: var(--text); font-weight: 600; }
+
+    /* 体验指南 */
+    .guide-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .guide-step {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .guide-step:last-child { border-bottom: none; }
+    .guide-step .step-num {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-elevated);
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-soft);
+      border-right: 1px solid var(--border);
+    }
+    .guide-step .step-body {
+      padding: 14px 18px;
+    }
+    .guide-step .step-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+    .guide-step .step-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 8px; }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: border-color .15s;
+    }
+    .faq-item[open] { border-color: var(--border-strong); }
+    .faq-item summary {
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      transition: background .15s;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { background: var(--bg-hover); }
+    .faq-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .faq-item summary .q-mark {
+      color: var(--accent-soft);
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .faq-item summary::after {
+      content: "+";
+      margin-left: auto;
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 17px;
+      transition: transform .2s;
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after {
+      content: "−";
+      color: var(--accent-soft);
+    }
+    .faq-item .faq-answer {
+      padding: 0 16px 15px 42px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* 评论 */
+    .comment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .comment-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .comment-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-soft);
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+    }
+    .comment-name { font-size: 12.5px; font-weight: 600; color: var(--text); }
+    .comment-time { font-size: 10.5px; color: var(--text-muted); margin-left: auto; }
+    .comment-text { font-size: 12.8px; color: var(--text-secondary); line-height: 1.6; margin: 0; }
+    .comment-text b { color: var(--text); font-weight: 600; }
+
+    /* 资讯 */
+    .news-list { display: flex; flex-direction: column; gap: 12px; }
+    .news-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: border-color .15s;
+    }
+    .news-item:hover { border-color: var(--border-strong); }
+    .news-item .thumb {
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background: var(--bg-elevated);
+    }
+    .news-item .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .news-item .news-body { padding: 10px 14px 10px 0; }
+    .news-item .news-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      line-height: 1.4;
+    }
+    .news-item .news-date {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-bottom: 4px;
+    }
+    .news-item .news-summary {
+      font-size: 12.3px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 相关推荐 */
+    .related-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .related-tags a {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .related-tags a:hover, .related-tags a:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent-soft);
+      background: var(--accent-glow);
+      outline: none;
+    }
+
+    /* 榜单 */
+    .rank-list {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+    .rank-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .rank-item:last-child { border-bottom: none; }
+    .rank-item .rank-num {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 800;
+      width: 26px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .rank-item:nth-child(1) .rank-num { color: var(--accent-soft); }
+    .rank-item:nth-child(2) .rank-num { color: var(--gold); }
+    .rank-item:nth-child(3) .rank-num { color: #c08040; }
+    .rank-item .rank-name { font-weight: 600; color: var(--text); }
+    .rank-item .rank-meta { margin-left: auto; font-size: 11.5px; color: var(--text-muted); }
+
+    /* ===== 右辅助栏 ===== */
+    .side-col { position: sticky; top: var(--sticky-h); display: flex; flex-direction: column; gap: 20px; }
+    .side-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .side-panel h3 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      margin: 0 0 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .side-panel h3::before {
+      content: "";
+      width: 3px;
+      height: 13px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .hot-list { display: flex; flex-direction: column; gap: 2px; }
+    .hot-list li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 4px;
+      font-size: 12.8px;
+      border-radius: 4px;
+      transition: background .15s;
+    }
+    .hot-list li:hover { background: var(--bg-hover); }
+    .hot-list .hot-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      width: 16px;
+      flex-shrink: 0;
+    }
+    .hot-list li:nth-child(-n+3) .hot-idx { color: var(--accent-soft); }
+    .hot-list .hot-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hot-list .hot-val { font-size: 10.5px; color: var(--text-muted); flex-shrink: 0; }
+
+    .side-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      padding: 12px 14px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+    }
+    .side-note b { color: var(--text-secondary); }
+
+    /* ===== 页脚 ===== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+      padding: 44px 0 28px;
+      margin-top: 20px;
+    }
+    .footer-grid {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 36px;
+    }
+    .footer-brand .brand { margin-bottom: 12px; }
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin: 0 0 14px;
+      max-width: 320px;
+    }
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 8px; }
+    .footer-col a {
+      font-size: 12.8px;
+      color: var(--text-muted);
+      transition: color .15s;
+    }
+    .footer-col a:hover { color: var(--accent-soft); }
+    .footer-bottom {
+      max-width: 1360px;
+      margin: 32px auto 0;
+      padding: 18px 24px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 11.8px;
+      color: var(--text-muted);
+    }
+    .footer-bottom .disclaimer { max-width: 640px; line-height: 1.6; }
+
+    /* ===== 搜索无结果 ===== */
+    .no-result {
+      padding: 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 1120px) {
+      .layout-3col { grid-template-columns: 170px minmax(0, 1fr); }
+      .side-col { display: none; }
+      .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+      .hero-visual { order: -1; }
+      .hero-visual svg { max-width: 300px; }
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
+
+    @media (max-width: 820px) {
+      .layout-3col {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-top: 24px;
+      }
+      .channel-nav {
+        position: static;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 12px;
+      }
+      .channel-nav h3 { margin-bottom: 8px; }
+      .channel-nav ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .channel-nav a { border-left: none; border-bottom: 2px solid transparent; font-size: 13px; padding: 6px 10px; }
+      .channel-nav a.active { border-bottom-color: var(--accent); border-left: none; }
+      .channel-nav .count { display: none; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .header-inner { gap: 14px; }
+      .main-nav { display: none; }
+    }
+
+    @media (max-width: 620px) {
+      .hero-inner { padding: 32px 16px 28px; }
+      .container { padding: 0 16px; }
+      .card-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .content-card .title { font-size: 13px; }
+      .content-card .desc { font-size: 12px; -webkit-line-clamp: 2; }
+      .news-item { grid-template-columns: 92px 1fr; }
+      .update-item { flex-wrap: wrap; gap: 4px 10px; }
+      .update-item .brief { flex-basis: 100%; white-space: normal; }
+      .update-item .name { max-width: 100%; }
+      .comment-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.75rem; }
+      .hero-stats { gap: 20px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 22px; }
+      .search-box input { width: 110px; }
+      .search-box input:focus { width: 140px; }
+      .header-actions .btn-primary { display: none; }
+      .guide-step { grid-template-columns: 38px 1fr; }
+    }
+
+    @media (max-width: 400px) {
+      .card-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .cat-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* 过滤状态 */
+    .is-hidden { display: none !important; }
+  </style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="sticky-wrap">
+  <div class="announce-bar" id="announce-bar">
+    <span class="tag">更新</span>
+    <div class="marquee">
+      <span><span class="dot">●</span><b>本周新增</b> 14 条双男车型实测档案</span>
+      <span><span class="dot">●</span><b>今晚 20:00</b> 双男赛道直播：GT-R vs Supra 改装对决</span>
+      <span><span class="dot">●</span><b>冬季档</b> 8 部双男车队纪录片定档 12 月</span>
+      <span><span class="dot">●</span><b>本周新增</b> 14 条双男车型实测档案</span>
+      <span><span class="dot">●</span><b>今晚 20:00</b> 双男赛道直播：GT-R vs Supra 改装对决</span>
+      <span><span class="dot">●</span><b>冬季档</b> 8 部双男车队纪录片定档 12 月</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="双男车车网站免费 首页">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="9" stroke="url(#brandGrad)" stroke-width="2"/>
+          <path d="M10 27 L14 15 L20 22 L26 13 L30 27" stroke="#e63946" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="14" cy="15" r="1.8" fill="#fff"/>
+          <circle cx="26" cy="13" r="1.8" fill="#fff"/>
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#e63946"/>
+              <stop offset="1" stop-color="#4a5568"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-name">双男车车网站免费</span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#featured">精选推荐</a>
+        <a href="#updates">最新动态</a>
+        <a href="#categories">分类入口</a>
+        <a href="#deep-dive">深度解析</a>
+        <a href="#guide">体验指南</a>
+        <a href="#faq">常见问答</a>
+        <a href="#comments">用户评论</a>
+        <a href="#news">相关资讯</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="search" id="searchInput" placeholder="搜索车型/条目…" aria-label="搜索车型或条目" />
+        </div>
+        <button class="btn-primary" type="button" id="joinBtn">加入社区</button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="hero-eyebrow">双男车型 · 实测档案</span>
+        <h1>双男车车网站免费</h1>
+        <p class="hero-desc">
+          聚焦双男主车型组合的实测、改装与赛道表现。这里收录<b>GT-R × Supra</b>、<b>M4 × RS5</b>、<b>911 × AMG GT</b> 等经典双男车档，提供具体车型对比、改装案例与玩家真实评价，适合车迷与双男主文化爱好者浏览。
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#featured" style="padding:9px 22px;font-size:14px;">浏览精选车型</a>
+          <a class="btn-ghost" href="#guide">查看体验指南</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="num">248</div>
+            <div class="lbl">双男车型档案</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">1.2k</div>
+            <div class="lbl">社区实测条目</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">96</div>
+            <div class="lbl">本周新增评论</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 420 320" fill="none">
+          <defs>
+            <linearGradient id="carGrad1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e63946"/>
+              <stop offset="1" stop-color="#8a1c26"/>
+            </linearGradient>
+            <linearGradient id="carGrad2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#4a5568"/>
+              <stop offset="1" stop-color="#2d3340"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#e63946" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#e63946" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="210" cy="270" rx="200" ry="40" fill="url(#glow)"/>
+          <path d="M50 220 L80 130 L150 100 L270 100 L340 130 L370 220 Z" fill="#1a1c20" stroke="#3c4149" stroke-width="1.5"/>
+          <path d="M50 220 L370 220 L350 250 L70 250 Z" fill="#23262d" stroke="#3c4149" stroke-width="1.5"/>
+          <path d="M100 140 L160 118 L250 118 L310 140 Z" fill="url(#carGrad2)" opacity=".7"/>
+          <path d="M120 145 L170 128 L240 128 L290 145 Z" fill="#0e0f11" opacity=".6"/>
+          <rect x="55" y="215" width="40" height="14" rx="4" fill="url(#carGrad1)"/>
+          <rect x="325" y="215" width="40" height="14" rx="4" fill="url(#carGrad1)"/>
+          <circle cx="120" cy="252" r="24" fill="#0e0f11" stroke="#3c4149" stroke-width="2"/>
+          <circle cx="120" cy="252" r="11" fill="#2e3238" stroke="#4a5568" stroke-width="1.5"/>
+          <circle cx="300" cy="252" r="24" fill="#0e0f11" stroke="#3c4149" stroke-width="2"/>
+          <circle cx="300" cy="252" r="11" fill="#2e3238" stroke="#4a5568" stroke-width="1.5"/>
+          <path d="M180 105 L210 70 L240 105" stroke="#e63946" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+          <circle cx="210" cy="70" r="4" fill="#e63946"/>
+          <path d="M60 190 L90 190" stroke="#e63946" stroke-width="2" opacity=".6"/>
+          <path d="M330 190 L360 190" stroke="#e63946" stroke-width="2" opacity=".6"/>
+          <text x="210" y="300" text-anchor="middle" fill="#6f7682" font-size="11" font-family="monospace" letter-spacing="3">GT-R × SUPRA</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三栏布局 -->
+  <div class="container">
+    <div class="layout-3col">
+
+      <!-- 左频道栏 -->
+      <aside class="channel-nav" aria-label="频道导航">
+        <h3>频道索引</h3>
+        <ul>
+          <li><a href="#featured" class="active"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>精选推荐<span class="count">12</span></a></li>
+          <li><a href="#updates"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>最新动态<span class="count">10</span></a></li>
+          <li><a href="#categories"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>分类入口<span class="count">8</span></a></li>
+          <li><a href="#deep-dive"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 012-2h12a2 2 0 012 2v14"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>深度解析</a></li>
+          <li><a href="#guide"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>体验指南</a></li>
+          <li><a href="#faq"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>常见问答</a></li>
+          <li><a href="#comments"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>用户评论<span class="count">16</span></a></li>
+          <li><a href="#news"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>相关资讯</a></li>
+          <li><a href="#ranking"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>热门榜单</a></li>
+        </ul>
+      </aside>
+
+      <!-- 主内容 -->
+      <div class="main-col">
+
+        <!-- 主题领域概览 -->
+        <section class="section" id="overview">
+          <div class="section-head">
+            <h2>双男车型领域概览</h2>
+            <span class="sub">当前双男车档与实测方向</span>
+          </div>
+          <div class="overview-box">
+            <p>双男车型是指以两款高性能车组成固定搭档的评测与内容方向，常见组合覆盖日系性能车、德系轿跑与美式肌肉车三大阵营。当前社区热度最高的方向集中在<b>GT-R × Supra</b> 的日系双雄对决、<b>M4 Competition × RS5 Sportback</b> 的德系轿跑对比，以及 <b>Mustang Dark Horse × Camaro ZL1</b> 的美式肌肉车直线加速实测。</p>
+            <p>改装方向以宽体套件、进排气调校与赛道避震为主，赛道实测则细分为筑波、富士与纽北三条主要参考赛道。社区每周更新约 14 条双男车型实测档案，涵盖零四加速、圈速对比与改装成本拆解。</p>
+          </div>
+        </section>
+
+        <!-- 精选内容推荐 -->
+        <section class="section" id="featured">
+          <div class="section-head">
+            <h2>精选双男车档推荐</h2>
+            <a class="more" href="#categories">查看全部分类 →</a>
+          </div>
+          <div class="card-grid" id="featuredGrid">
+            <article class="content-card" data-search="GT-R Supra 日系 双雄 赛道">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/gt-r-supra01/400/300" alt="GT-R与Supra双男车档赛道并排行驶" width="400" height="300" loading="lazy" />
+                <span class="badge">日系双雄</span>
+              </div>
+              <div class="body">
+                <h3 class="title">GT-R × Supra 筑波圈速对决</h3>
+                <p class="desc">R35 与 A90 同场竞技，对比四驱与后驱在筑波短赛道的出弯差异，附避震调校与轮胎选择记录。</p>
+                <div class="meta-row">
+                  <span class="tag-chip">圈速实测</span>
+                  <span class="tag-chip">改装</span>
+                  <span class="heat">9.2 万</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="content-card" data-search="M4 RS5 德系 轿跑 对比">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/m4-rs5-02/400/300" alt="宝马M4与奥迪RS5双男轿跑对比" width="400" height="300" loading="lazy" />
+                <span class="badge">德系轿跑</span>
+              </div>
+              <div class="body">
+                <h3 class="title">M4 Competition × RS5 山路对比</h3>
+                <p class="desc">后驱 M4 与四驱 RS5 在蜿蜒山路的动态差异，从转向手感、底盘支撑到日常舒适性逐项拆解。</p>
+                <div class="meta-row">
+                  <span class="tag-chip">山路实测</span>
+                  <span class="tag-chip">操控</span>
+                  <span class="heat">7.6 万</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="content-card" data-search="911 AMG GT 保时捷 奔驰 跑车">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/911-amggt03/400/300" alt="保时捷911与奔驰AMG GT双男跑车" width="400" height="300" loading="lazy" />
+                <span class="badge">性能跑车</span>
+              </div>
+              <div class="body">
+                <h3 class="title">911 Carrera S × AMG GT 63</h3>
+                <p class="desc">经典后置引擎与前置 V8 的对决，聚焦高速稳定性与声浪表现，附两车保养成本对照表。</p>
+                <div class="meta-row">
+                  <span class="tag-chip">高速实测</span>
+                  <span class="tag-chip">声浪</span>
+                  <span class="heat">6.8 万</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="content-card" data-search="Mustang Camaro 美式 肌肉车 直线加速">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/mustang-camaro04/400/300" alt="野马与科迈罗美式肌肉车直线加速" width="400" height="300" loading="lazy" />
+                <span class="badge">美式肌肉</span>
+              </div>
+              <div class="body">
+                <h3 class="title">Mustang Dark Horse × Camaro ZL1</h3>
+                <p class="desc">零四加速实测与声浪采集，对比两车弹射起步控制逻辑与后段加速延续性，附轮胎磨损数据。</p>
+                <div class="meta-row">
+                  <span class="tag-chip">零四加速</span>
+                  <span class="tag-chip">声浪</span>
+                  <span class="heat">5.9 万</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="content-card" data-search="WRX STI EVO 拉力 四驱 日系">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/wrx-evo05/400/300" alt="斯巴鲁WRX STI与三菱EVO拉力双男车" width="400" height="300" loading="lazy" />
+                <span class="badge">拉力双雄</span>
+              </div>
+              <div class="body">
+                <h3 class="title">WRX STI × Lancer EVO 拉力遗产</h3>
+                <p class="desc">两代拉力传奇的公路化改装对比，从四驱系统响应到涡轮迟滞，还原经典双男车档的驾驶感受。</p>
+                <div class="meta-row">
+                  <span class="tag-chip">拉力血统</span>
+                  <span class="tag-chip">四驱</span>
+                  <span class="heat">5.2 万</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="content-card" data-search="Supra M4 漂移 后驱 对比">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/supra-m4-06/400/300" alt="Supra与M4后驱漂移双男车档" width="400" height="300" loading="lazy" />
+                <span class="badge">后驱漂移</span>
+              </div>
+              <div class="body">
+                <h3 class="title">Supra × M4 漂移场地实测</h3>
+                <p class="desc">同场对比两车原厂限滑差速器表现与转向角度，附入门漂移改装清单与轮胎消耗预估。</p>
+                <div class="meta-row">
+                  <span class="tag-chip">漂移</span>
+                  <span class="tag-chip">后驱</span>
+                  <span class="heat">4.8 万</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="content-card" data-search="R8 NSX 混动 超跑 对比">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/r8-nsx07/400/300" alt="奥迪R8与讴歌NSX混动超跑双男车" width="400" height="300" loading="lazy" />
+                <span class="badge">混动超跑</span>
+              </div>
+              <div class="body">
+                <h3 class="title">R8 V10 × NSX 混动超跑对话</h3>
+                <p class="desc">自然吸气 V10 与三电机混动的不同哲学，对比出弯响应、制动脚感与日常可用性差异。</p>
+                <div class="meta-row">
+                  <span class="tag-chip">混动</span>
+                  <span class="tag-chip">超跑</span>
+                  <span class="heat">4.3 万</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="content-card" data-search="Civic Type R Golf R 钢炮 前驱 四驱">
+              <div class="cover">
+                <img src="https://picsum.photos/seed/typer-golfr08/400/300" alt="思域Type R与高尔夫R钢炮双男车对比" width="400" height="300" loading="lazy" />
+                <span class="badge">钢炮对决</span>
+              </div>
+              <div class="body">
+                <h3 class="title">Civic Type R × Golf R 钢炮之争</h3>
+                <p class="desc">前驱王者与四驱钢炮的赛道与街道表现对比，重点分析前轴抓地力与四驱介入时机。</p>
+                <div class="meta-row">
+                  <span class="tag-chip">钢炮</span>
+                  <span class="tag-chip">赛道</span>
+                  <span class="heat">3.9 万</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="no-result" id="featuredNoResult">没有找到匹配的车型条目，换个关键词试试。</div>
+        </section>
+
+        <!-- 最新更新 -->
+        <section class="section" id="updates">
+          <div class="section-head">
+            <h2>最新更新与动态</h2>
+            <span class="sub">12 条新增条目</span>
+          </div>
+          <div class="update-list">
+            <div class="update-item"><span class="time">12-03</span><span class="name">GT-R × Supra 筑波第 8 期</span><span class="brief">新增避震调校数据与胎温记录</span><span class="live">NEW</span></div>
+            <div class="update-item"><span class="time">12-03</span><span class="name">M4 × RS5 山路对比</span><span class="brief">第 6 集上线，转向手感逐段拆解</span></div>
+            <div class="update-item"><span class="time">12-02</span><span class="name">Mustang × Camaro 零四</span><span class="brief">弹射起步控制逻辑对比更新</span></div>
+            <div class="update-item"><span class="time">12-02</span><span class="name">911 × AMG GT 高速实测</span><span class="brief">新增声浪采集与分贝曲线</span></div>
+            <div class="update-item"><span class="time">12-01</span><span class="name">WRX STI × EVO 拉力档案</span><span class="brief">四驱系统响应曲线补全</span></div>
+            <div class="update-item"><span class="time">12-01</span><span class="name">Supra × M4 漂移实测</span><span class="brief">限滑差速器表现新增对比</span></div>
+            <div class="update-item"><span class="time">11-30</span><span class="name">R8 × NSX 混动对话</span><span class="brief">制动脚感评分更新至 8.4</span></div>
+            <div class="update-item"><span class="time">11-30</span><span class="name">Civic Type R × Golf R</span><span class="brief">前轴抓地力数据补充</span></div>
+            <div class="update-item"><span class="time">11-29</span><span class="name">双男车冬季改装清单</span><span class="brief">新增 8 项低温环境注意事项</span></div>
+            <div class="update-item"><span class="time">11-29</span><span class="name">纽北圈速榜更新</span><span class="brief">3 组双男车型成绩刷新</span></div>
+            <div class="update-item"><span class="time">11-28</span><span class="name">社区问答精选</span><span class="brief">关于四驱与后驱选择的 6 个回答</span></div>
+            <div class="update-item"><span class="time">11-28</span><span class="name">车主访谈：双车日常通勤</span><span class="brief">新增两位车主真实用车记录</span></div>
+          </div>
+        </section>
+
+        <!-- 分类入口 -->
+        <section class="section" id="categories">
+          <div class="section-head">
+            <h2>按类型浏览双男车档</h2>
+            <span class="sub">8 个主要分类</span>
+          </div>
+          <div class="cat-grid">
+            <a class="cat-tile" href="#featured"><span class="cat-ico">🏁</span><span class="cat-name">日系性能</span><span class="cat-count">62 条</span></a>
+            <a class="cat-tile" href="#featured"><span class="cat-ico">🇩🇪</span><span class="cat-name">德系轿跑</span><span class="cat-count">48 条</span></a>
+            <a class="cat-tile" href="#featured"><span class="cat-ico">🇺🇸</span><span class="cat-name">美式肌肉</span><span class="cat-count">35 条</span></a>
+            <a class="cat-tile" href="#featured"><span class="cat-ico">🌀</span><span class="cat-name">漂移后驱</span><span class="cat-count">27 条</span></a>
+            <a class="cat-tile" href="#featured"><span class="cat-ico">⚡</span><span class="cat-name">混动超跑</span><span class="cat-count">19 条</span></a>
+            <a class="cat-tile" href="#featured"><span class="cat-ico">🔧</span><span class="cat-name">改装案例</span><span class="cat-count">41 条</span></a>
+            <a class="cat-tile" href="#featured"><span class="cat-ico">⏱️</span><span class="cat-name">圈速实测</span><span class="cat-count">53 条</span></a>
+            <a class="cat-tile" href="#featured"><span class="cat-ico">🛣️</span><span class="cat-name">山路与街道</span><span class="cat-count">30 条</span></a>
+          </div>
+        </section>
+
+        <!-- 深度解析 -->
+        <section class="section" id="deep-dive">
+          <div class="section-head">
+            <h2>双男车型深度解析</h2>
+            <span class="sub">类型差异与评判维度</span>
+          </div>
+          <div class="deep-dive">
+            <h3><span class="num-badge">1</span>日系双雄与德系轿跑的性格差异</h3>
+            <p>日系双男车型通常以高转速自然吸气或涡轮增压搭配轻量化车身见长，<b>GT-R × Supra</b> 的组合代表了四驱弹射与后驱甩尾的两种极端。德系轿跑则更强调底盘整体性与高速稳定性，<b>M4 Competition × RS5 Sportback</b> 在山路连续弯中的表现差异，本质是后驱转向过度倾向与四驱中性转向的调校哲学不同。</p>
+            <ul>
+              <li>日系：涡轮响应快，改装生态成熟，赛道日配件成本相对可控。</li>
+              <li>德系：底盘隔音与高速巡航更强，原厂状态即可应对长途与山路混合场景。</li>
+              <li>美式：排量与扭矩优势明显，直线加速突出，弯道需要更多驾驶技巧弥补车重。</li>
+            </ul>
+
+            <h3><span class="num-badge">2</span>圈速对比的三个关键变量</h3>
+            <p>判断一组双男车型的圈速优劣，不能只看最终成绩。轮胎配方、赛道温度与驾驶者熟悉程度会直接影响 1 至 2 秒的差距。社区实测档案统一记录胎温、胎压与气温，便于横向比较。</p>
+            <ul>
+              <li><b>轮胎</b>：半热熔与全热熔的差距在短赛道可达 1.5 秒以上。</li>
+              <li><b>避震</b>：绞牙避震的弹簧磅数选择，决定弯中支撑与出弯循迹。</li>
+              <li><b>驾驶者</b>：同一台车不同驾驶者的圈速差异常大于两车之间的差距。</li>
+            </ul>
+
+            <h3><span class="num-badge">3</span>改装投入的优先级判断</h3>
+            <p>双男车型的改装常见误区是首先追求动力提升。实际赛道表现中，刹车与轮胎的升级回报率最高，其次是避震与轻量化。动力提升应放在最后，并配合散热系统同步升级。以 <b>GT-R × Supra</b> 为例，原厂刹车在连续三圈后会出现明显热衰减，升级刹车片与刹车油的成本远低于动力套件。</p>
+          </div>
+        </section>
+
+        <!-- 体验指南 -->
+        <section class="section" id="guide">
+          <div class="section-head">
+            <h2>双男车档体验指南</h2>
+            <span class="sub">从入门到深入的内容消费路径</span>
+          </div>
+          <div class="guide-steps">
+            <div class="guide-step">
+              <div class="step-num">01</div>
+              <div class="step-body">
+                <p class="step-title">先看原厂对比，再看改装版本</p>
+                <p class="step-text">原厂状态下的对比更能反映车型本质差异。建议先浏览 <b>GT-R × Supra</b> 的原厂圈速档案，再进入改装版本内容，避免被重度改装数据带偏判断。</p>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="step-num">02</div>
+              <div class="step-body">
+                <p class="step-title">关注测试条件而非绝对数字</p>
+                <p class="step-text">同一条赛道的圈速才有可比性。查看条目时先确认赛道名称、气温与轮胎类型，再判断成绩是否值得参考。</p>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="step-num">03</div>
+              <div class="step-body">
+                <p class="step-title">按使用场景选择类型</p>
+                <p class="step-text">日常通勤占多数时，优先看德系轿跑与钢炮内容；周末赛道日为主，再看日系性能与美式肌肉车的赛道实测。</p>
+              </div>
+            </div>
+            <div class="guide-step">
+              <div class="step-num">04</div>
+              <div class="step-body">
+                <p class="step-title">用评论交叉验证</p>
+                <p class="step-text">车主评论常包含条目未覆盖的细节，例如保养费用、保险成本与日常油耗。结合评论判断一组双男车型是否符合自己的用车节奏。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section" id="faq">
+          <div class="section-head">
+            <h2>双男车型常见问答</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary><span class="q-mark">Q</span>双男车型的实测档案一般多久更新一次？</summary>
+              <div class="faq-answer">社区通常每周更新 10 至 15 条档案，热门组合如 GT-R × Supra 更新频率更高，约每周 2 至 3 条。新赛季节开始前会集中补充上一季度的圈速与改装数据。</div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="q-mark">Q</span>后驱和四驱的双男车型，日常开起来区别大吗？</summary>
+              <div class="faq-answer">区别主要体现在湿滑路面和极限弯道。四驱车型在雨天起步更稳，后驱车型在干燥路面更有驾驶参与感。日常通勤中两者的舒适性差距通常不大，更多差异来自底盘调校与轮胎选择。</div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="q-mark">Q</span>第一次接触双男车档，从哪一组开始看比较好？</summary>
+              <div class="faq-answer">建议从 M4 Competition × RS5 Sportback 开始，两车均为原厂状态且数据完整，对比维度清晰。看完后再进入日系与美式组合，更容易理解不同阵营的调校逻辑。</div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="q-mark">Q</span>双男车型的圈速评判标准通常是什么？</summary>
+              <div class="faq-answer">主要看同赛道、同轮胎配方下的单圈最快成绩，同时参考连续三圈的稳定性。部分档案会记录出弯速度与刹车点距离，用于更细地分析车辆特性。</div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="q-mark">Q</span>改装双男车型，先改什么最划算？</summary>
+              <div class="faq-answer">优先升级刹车片、刹车油与轮胎，这三项对赛道表现提升最明显且成本相对低。避震与轻量化排在其次，动力升级建议放在散热系统完善之后。</div>
+            </details>
+            <details class="faq-item">
+              <summary><span class="q-mark">Q</span>美式肌肉车和日系性能车，赛道表现差在哪里？</summary>
+              <div class="faq-answer">美式车扭矩大、直线快，但车重与悬挂行程影响弯道表现；日系车轻量化与涡轮响应更好，连续弯中更灵活。选择取决于你更看重直线加速还是弯道节奏。</div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 用户评论 -->
+        <section class="section" id="comments">
+          <div class="section-head">
+            <h2>用户评论</h2>
+            <span class="sub">来自社区的真实反馈</span>
+          </div>
+          <div class="comment-grid">
+            <div class="comment-card">
+              <div class="comment-head"><span class="avatar">夜</span><span class="comment-name">夜航星</span><span class="comment-time">2 小时前</span></div>
+              <p class="comment-text">GT-R × Supra 那期筑波圈速做得很细，连胎温都记了，比只看数字的评测有用。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="avatar">阿</span><span class="comment-name">阿飞改装铺</span><span class="comment-time">3 小时前</span></div>
+              <p class="comment-text">M4 和 RS5 的山路对比看完，对后驱的转向过度有了更直观的理解。希望多出点原厂车内容。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="avatar">T</span><span class="comment-name">Targa_阿哲</span><span class="comment-time">5 小时前</span></div>
+              <p class="comment-text">911 × AMG GT 的声浪分贝曲线有点意思，不过我觉得日常开还是 911 更舒服。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="avatar">小</span><span class="comment-name">小排量信徒</span><span class="comment-time">6 小时前</span></div>
+              <p class="comment-text">Type R 和 Golf R 的对比终于有人做了，前驱王者的弯道确实猛，但四驱在雨天真的省心。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="avatar">钢</span><span class="comment-name">钢铁直男车手</span><span class="comment-time">8 小时前</span></div>
+              <p class="comment-text">美式肌肉车零四加速看着爽，但轮胎消耗是真的快，评论里有人提到这点很真实。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="avatar">N</span><span class="comment-name">Nürburgring猫</span><span class="comment-time">10 小时前</span></div>
+              <p class="comment-text">纽北圈速榜更新挺及时，希望以后能加上天气标注，不然成绩参考价值会打折扣。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="avatar">漂</span><span class="comment-name">漂移入门生</span><span class="comment-time">12 小时前</span></div>
+              <p class="comment-text">Supra × M4 漂移那期对限滑差速器的解释很清楚，新手照着改装清单少走弯路。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="avatar">R</span><span class="comment-name">R8_老陈</span><span class="comment-time">14 小时前</span></div>
+              <p class="comment-text">混动超跑那组对比偏主观，NSX 的制动脚感我觉得比 R8 更线性，可能因人而异吧。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="avatar">W</span><span class="comment-name">WRX蓝</span><span class="comment-time">16 小时前</span></div>
+              <p class="comment-text">拉力双雄的档案勾起很多回忆，EVO 的四驱响应放到今天看依然很能打。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="avatar">赛</span><span class="comment-name">赛道日老王</span><span class="comment-time">18 小时前</span></div>
+              <p class="comment-text">改装优先级那篇说得实在，刹车和轮胎确实比动力升级回报高，亲测有效。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="avatar">C</span><span class="comment-name">Civic_阿凯</span><span class="comment-time">20 小时前</span></div>
+              <p class="comment-text">钢炮之争那期如果能加上油耗对比就更完整了，日常用车成本也是选车重点。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="avatar">木</span><span class="comment-name">木木车评</span><span class="comment-time">22 小时前</span></div>
+              <p class="comment-text">整体内容不错，就是有些条目数据更新不够及时，希望热门组合能保持周更。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="avatar">A</span><span class="comment-name">AMG声浪控</span><span class="comment-time">1 天前</span></div>
+              <p class="comment-text">AMG GT 的 V8 声浪采集很到位，戴耳机听很有代入感，希望多出点声浪横评。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="avatar">G</span><span class="comment-name">Golf_R_小北</span><span class="comment-time">1 天前</span></div>
+              <p class="comment-text">四驱钢炮在北方冬季真的实用，评论区能多些不同地区车主的体验就更好了。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="avatar">M</span><span class="comment-name">M4_小周</span><span class="comment-time">1 天前</span></div>
+              <p class="comment-text">M4 的转向手感描述很准确，三种驾驶模式差异确实明显，山路建议用 Sport 档。</p>
+            </div>
+            <div class="comment-card">
+              <div class="comment-head"><span class="avatar">Z</span><span class="comment-name">Z33老车主</span><span class="comment-time">2 天前</span></div>
+              <p class="comment-text">希望以后能加入 350Z 和 86 这类入门双男车型，预算有限的玩家也需要参考。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 相关资讯 -->
+        <section class="section" id="news">
+          <div class="section-head">
+            <h2>相关资讯</h2>
+            <span class="sub">双男车型领域动态</span>
+          </div>
+          <div class="news-list">
+            <article class="news-item">
+              <div class="thumb"><img src="https://picsum.photos/seed/gt-r-supra-news01/600/400" alt="GT-R与Supra冬季改装专题封面" width="600" height="400" loading="lazy" /></div>
+              <div class="news-body">
+                <div class="news-date">2026-12-02</div>
+                <h3 class="news-title">GT-R × Supra 冬季改装专题上线</h3>
+                <p class="news-summary">新增低温环境下的轮胎选择与避震调校建议，覆盖北方赛道日场景。</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <div class="thumb"><img src="https://picsum.photos/seed/m4-rs5-news02/600/400" alt="M4与RS5山路对比资讯配图" width="600" height="400" loading="lazy" /></div>
+              <div class="news-body">
+                <div class="news-date">2026-12-01</div>
+                <h3 class="news-title">M4 × RS5 山路对比第 6 集更新</h3>
+                <p class="news-summary">转向手感逐段拆解，新增连续弯中的车身姿态对比数据。</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <div class="thumb"><img src="https://picsum.photos/seed/mustang-news03/600/400" alt="美式肌肉车直线加速资讯配图" width="600" height="400" loading="lazy" /></div>
+              <div class="news-body">
+                <div class="news-date">2026-11-30</div>
+                <h3 class="news-title">美式肌肉车零四加速榜刷新</h3>
+                <p class="news-summary">Mustang Dark Horse 与 Camaro ZL1 的弹射起步数据更新，后段加速差异缩小。</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <div class="thumb"><img src="https://picsum.photos/seed/nsx-news04/600/400" alt="混动超跑NSX与R8资讯配图" width="600" height="400" loading="lazy" /></div>
+              <div class="news-body">
+                <div class="news-date">2026-11-29</div>
+                <h3 class="news-title">混动超跑对比专题新增制动评分</h3>
+                <p class="news-summary">R8 × NSX 的制动脚感评分更新至 8.4，新增连续制动热衰减测试。</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <div class="thumb"><img src="https://picsum.photos/seed/nurburgring-news05/600/400" alt="纽北圈速榜双男车型资讯配图" width="600" height="400" loading="lazy" /></div>
+              <div class="news-body">
+                <div class="news-date">2026-11-28</div>
+                <h3 class="news-title">纽北圈速榜 3 组双男车型成绩刷新</h3>
+                <p class="news-summary">911 × AMG GT 组合成绩提升约 1.2 秒，测试条件标注为干燥路面。</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <div class="thumb"><img src="https://picsum.photos/seed/sti-evo-news06/600/400" alt="WRX STI与EVO拉力档案资讯配图" width="600" height="400" loading="lazy" /></div>
+              <div class="news-body">
+                <div class="news-date">2026-11-27</div>
+                <h3 class="news-title">WRX STI × EVO 拉力档案补全四驱曲线</h3>
+                <p class="news-summary">新增四驱系统响应时间与扭矩分配比例，经典双男车档数据更完整。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 相关推荐 -->
+        <section class="section" id="related">
+          <div class="section-head">
+            <h2>延伸方向推荐</h2>
+            <span class="sub">具体车型与内容方向</span>
+          </div>
+          <div class="related-tags">
+            <a href="#featured">GT-R R35 改装档案</a>
+            <a href="#featured">Supra A90 赛道调校</a>
+            <a href="#featured">M4 Competition 山路</a>
+            <a href="#featured">RS5 Sportback 四驱</a>
+            <a href="#featured">911 Carrera S 声浪</a>
+            <a href="#featured">AMG GT 63 高速</a>
+            <a href="#featured">Mustang Dark Horse 零四</a>
+            <a href="#featured">Camaro ZL1 直线</a>
+            <a href="#featured">WRX STI 拉力遗产</a>
+            <a href="#featured">Lancer EVO 四驱</a>
+            <a href="#featured">Civic Type R 前驱</a>
+            <a href="#featured">Golf R 钢炮</a>
+          </div>
+        </section>
+
+        <!-- 热门榜单 -->
+        <section class="section" id="ranking">
+          <div class="section-head">
+            <h2>本周双男车型热榜</h2>
+            <span class="sub">按社区浏览量排序</span>
+          </div>
+          <div class="rank-list">
+            <div class="rank-item"><span class="rank-num">1</span><span class="rank-name">GT-R × Supra 筑波圈速</span><span class="rank-meta">9.2 万浏览</span></div>
+            <div class="rank-item"><span class="rank-num">2</span><span class="rank-name">M4 × RS5 山路对比</span><span class="rank-meta">7.6 万浏览</span></div>
+            <div class="rank-item"><span class="rank-num">3</span><span class="rank-name">911 × AMG GT 高速实测</span><span class="rank-meta">6.8 万浏览</span></div>
+            <div class="rank-item"><span class="rank-num">4</span><span class="rank-name">Mustang × Camaro 零四</span><span class="rank-meta">5.9 万浏览</span></div>
+            <div class="rank-item"><span class="rank-num">5</span><span class="rank-name">WRX STI × EVO 拉力</span><span class="rank-meta">5.2 万浏览</span></div>
+            <div class="rank-item"><span class="rank-num">6</span><span class="rank-name">Supra × M4 漂移实测</span><span class="rank-meta">4.8 万浏览</span></div>
+            <div class="rank-item"><span class="rank-num">7</span><span class="rank-name">R8 × NSX 混动对话</span><span class="rank-meta">4.3 万浏览</span></div>
+            <div class="rank-item"><span class="rank-num">8</span><span class="rank-name">Type R × Golf R 钢炮</span><span class="rank-meta">3.9 万浏览</span></div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 右辅助栏 -->
+      <aside class="side-col">
+        <div class="side-panel">
+          <h3>热榜速览</h3>
+          <ol class="hot-list">
+            <li><span class="hot-idx">01</span><span class="hot-name">GT-R × Supra 筑波</span><span class="hot-val">9.2w</span></li>
+            <li><span class="hot-idx">02</span><span class="hot-name">M4 × RS5 山路</span><span class="hot-val">7.6w</span></li>
+            <li><span class="hot-idx">03</span><span class="hot-name">911 × AMG GT</span><span class="hot-val">6.8w</span></li>
+            <li><span class="hot-idx">04</span><span class="hot-name">Mustang × Camaro</span><span class="hot-val">5.9w</span></li>
+            <li><span class="hot-idx">05</span><span class="hot-name">WRX STI × EVO</span><span class="hot-val">5.2w</span></li>
+            <li><span class="hot-idx">06</span><span class="hot-name">Supra × M4 漂移</span><span class="hot-val">4.8w</span></li>
+          </ol>
+        </div>
+
+        <div class="side-panel">
+          <h3>更新日历</h3>
+          <ul class="hot-list">
+            <li><span class="hot-idx">12-03</span><span class="hot-name">GT-R × Supra 第 8 期</span></li>
+            <li><span class="hot-idx">12-02</span><span class="hot-name">Mustang 零四更新</span></li>
+            <li><span class="hot-idx">12-01</span><span class="hot-name">WRX × EVO 补全</span></li>
+            <li><span class="hot-idx">11-30</span><span class="hot-name">R8 × NSX 评分</span></li>
+            <li><span class="hot-idx">11-29</span><span class="hot-name">纽北圈速榜刷新</span></li>
+          </ul>
+        </div>
+
+        <div class="side-note">
+          <b>社区提示：</b>所有实测数据均标注赛道、气温与轮胎类型，横向对比前请确认测试条件一致。改装建议仅供参考，请以实际车况为准。
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" width="30" height="30">
+          <rect x="2" y="2" width="36" height="36" rx="9" stroke="url(#brandGrad2)" stroke-width="2"/>
+          <path d="M10 27 L14 15 L20 22 L26 13 L30 27" stroke="#e63946" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="brandGrad2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#e63946"/>
+              <stop offset="1" stop-color="#4a5568"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-name" style="font-size:17px;">双男车车网站免费</span>
+      </div>
+      <p>聚焦双男主车型组合的实测、改装与赛道表现，提供具体车型对比、圈速数据与玩家真实评价。</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>内容栏目</h4>
+      <ul>
+        <li><a href="#featured">精选推荐</a></li>
+        <li><a href="#updates">最新动态</a></li>
+        <li><a href="#categories">分类入口</a></li>
+        <li><a href="#deep-dive">深度解析</a></li>
+        <li><a href="#guide">体验指南</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>社区互动</h4>
+      <ul>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#comments">用户评论</a></li>
+        <li><a href="#news">相关资讯</a></li>
+        <li><a href="#ranking">热门榜单</a></li>
+        <li><a href="#related">延伸推荐</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>车型方向</h4>
+      <ul>
+        <li><a href="#featured">日系性能</a></li>
+        <li><a href="#featured">德系轿跑</a></li>
+        <li><a href="#featured">美式肌肉</a></li>
+        <li><a href="#featured">混动超跑</a></li>
+        <li><a href="#featured">钢炮对决</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="disclaimer">本站为双男车型内容社区，所有车型名称与数据仅用于内容展示与讨论。品牌与车型商标归各自权利人所有。</div>
+    <div>© 2026 双男车车网站免费 · 内容社区</div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // 搜索过滤
+    var searchInput = document.getElementById('searchInput');
+    var grid = document.getElementById('featuredGrid');
+    var noResult = document.getElementById('featuredNoResult');
+    if (searchInput && grid && noResult) {
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.content-card'));
+      var allCards = cards.slice();
+      searchInput.addEventListener('input', function () {
+        var q = this.value.trim().toLowerCase();
+        var visible = 0;
+        allCards.forEach(function (card) {
+          var haystack = (card.getAttribute('data-search') || '') + ' ' + card.textContent.toLowerCase();
+          var match = !q || haystack.indexOf(q) !== -1;
+          card.classList.toggle('is-hidden', !match);
+          if (match) visible++;
+        });
+        noResult.style.display = visible === 0 ? 'block' : 'none';
+      });
+    }
+
+    // 频道导航高亮（基于滚动位置）
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.channel-nav a'));
+    var sections = navLinks.map(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      return document.getElementById(id);
+    }).filter(Boolean);
+
+    function setActive() {
+      var scrollY = window.scrollY + 140;
+      var current = null;
+      sections.forEach(function (sec) {
+        if (sec.offsetTop <= scrollY) current = sec.id;
+      });
+      navLinks.forEach(function (a) {
+        var isActive = a.getAttribute('href') === '#' + current;
+        a.classList.toggle('active', isActive);
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      window.addEventListener('scroll', setActive, { passive: true });
+      setActive();
+    }
+
+    // 加入社区按钮（占位反馈）
+    var joinBtn = document.getElementById('joinBtn');
+    if (joinBtn) {
+      joinBtn.addEventListener('click', function () {
+        var tip = document.createElement('div');
+        tip.textContent = '社区注册功能即将开放，请先浏览现有车型档案。';
+        tip.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#262a32;color:#e8eaed;border:1px solid #3c4149;padding:10px 20px;border-radius:8px;font-size:13px;z-index:999;box-shadow:0 6px 20px rgba(0,0,0,.5);';
+        document.body.appendChild(tip);
+        setTimeout(function () { tip.remove(); }, 2600);
+      });
+    }
+  })();
+</script>
+
+</body>
+            </html>
